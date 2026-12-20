@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Contact | Rachakorn Kaewkanya{% endblock %}
+{% block content %}
+<h2 class="section-title">Get in Touch</h2>
+<p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">
+    I am eager to learn from experienced professionals and contribute to real-world operations. Feel free to reach out via email, phone, or LinkedIn!
+</p>
+
+<div class="grid-2">
+    <div class="card">
+        <h3>Contact Information</h3>
+        <div class="contact-info">
+            <p><strong>Location:</strong> Bangkok, Thailand</p>
+            <p><strong>Phone:</strong> <a href="tel:+66958979700">+66 95-897-9700</a></p>
+            <p><strong>Email:</strong> <a href="mailto:cs.rachakorn@gmail.com">cs.rachakorn@gmail.com</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/rachakorn-kaewkanya-6b53a644b" target="_blank">View Profile</a></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Send a Message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.');" style="margin-top: 1rem;">
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Your Name</label>
+                <input type="text" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Your Email</label>
+                <input type="email" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Message</label>
+                <textarea rows="4" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer; border: none;">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

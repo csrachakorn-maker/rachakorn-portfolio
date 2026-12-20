@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Hi, I'm <span>Rachakorn Kaewkanya</span></h1>
+        <p>Electrical Engineering Undergraduate at KMITL (Expected Graduation: 2028). Passionate about Control Systems, Power Energy, Industrial Automation, and Python Development.</p>
+        <div class="btn-group">
+            <a href="{{ url_for('projects') }}" class="btn btn-primary">View Projects</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Get in Touch</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="profile-card">
+            <div class="profile-placeholder">RK</div>
+            <h3>Rachakorn Kaewkanya</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Electrical Engineering Undergraduate</p>
+            <p style="color: var(--accent-color); font-size: 0.85rem; margin-top: 0.5rem;">GPAX: 3.12 | KMITL</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
