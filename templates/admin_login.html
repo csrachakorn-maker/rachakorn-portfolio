@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Rachakorn Kaewkanya{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 2rem auto; background: var(--card-bg); padding: 2.5rem; border-radius: 20px; border: 2px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+    <h2 style="margin-bottom: 1.5rem; color: #4a3f35; text-align: center;">Admin Login</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div style="padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 8px; font-size: 0.9rem; background: {% if category == 'error' %}#ffe6e9; color: #d63031{% else %}#e6fcf5; color: #0ca678{% endif %};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div style="margin-bottom: 1.2rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-color);">Password</label>
+            <input type="password" name="password" required placeholder="Enter admin password" style="width: 100%; padding: 0.8rem 1rem; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 1rem; outline: none;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center; cursor: pointer; border: none;">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">Default password: <code>admin123</code></p>
+</div>
+{% endblock %}

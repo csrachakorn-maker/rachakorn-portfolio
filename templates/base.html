@@ -12,7 +12,7 @@
         <ul class="nav-links">
             <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
             <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About & Skills</a></li>
-            <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' %}active{% endif %}">Projects & Activities</a></li>
+            <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' or request.endpoint == 'admin_dashboard' %}active{% endif %}">Projects & Activities</a></li>
             <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
         </ul>
     </navbar>
@@ -22,7 +22,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Rachakorn Kaewkanya. All rights reserved. Built with Python & Flask.</p>
+        <p>&copy; 2026 Rachakorn Kaewkanya. All rights reserved. Built with Python & Flask. <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-muted); text-decoration: none; margin-left: 0.5rem; font-size: 0.85rem;">⚙️ Admin</a></p>
     </footer>
 </body>
 </html>

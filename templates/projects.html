@@ -3,24 +3,23 @@
 {% block content %}
 <h2 class="section-title">Activities & Project Experience</h2>
 <div class="grid-2">
+    {% for activity in activities %}
     <div class="card">
-        <h3>Pre-Power Camp 10 & 11</h3>
-        <span class="date">Orientation Camp Committee</span>
-        <p>• Collaborated with committee members to plan camp schedules, coordinate across sub-teams, and support smooth daily operations.</p>
-        <p style="margin-top: 0.5rem;">• Assisted in managing on-site logistics, resource preparation, and resolving unexpected issues for incoming engineering students.</p>
+        {% if activity.image %}
+        <div style="margin-bottom: 1rem; border-radius: 12px; overflow: hidden; max-height: 200px;">
+            <img src="{{ url_for('static', filename=activity.image) }}" alt="{{ activity.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        {% endif %}
+        <h3>{{ activity.title }}</h3>
+        <span class="date">{{ activity.date }}</span>
+        {% for line in activity.description.split('\n') %}
+            {% if line.strip() %}
+            <p {% if not loop.first %}style="margin-top: 0.5rem;"{% endif %}>{{ line }}</p>
+            {% endif %}
+        {% endfor %}
     </div>
-
-    <div class="card">
-        <h3>Department Workshop Shirt Project</h3>
-        <span class="date">KMITL Coordinator / Committee</span>
-        <p>• Coordinated between students and vendors regarding shirt design, sizing, production follow-up, and final distribution.</p>
-        <p style="margin-top: 0.5rem;">• Assisted in tracking project budgets and delivery timelines to ensure accurate and on-time handover.</p>
-    </div>
-
-    <div class="card">
-        <h3>PEC 4 & 5 Camp</h3>
-        <span class="date">KMITL Event Staff</span>
-        <p>• Supported workshop preparation, equipment setup, and participant coordination to keep camp activities running on schedule.</p>
-    </div>
+    {% else %}
+    <p style="color: var(--text-muted);">No activities added yet.</p>
+    {% endfor %}
 </div>
 {% endblock %}
