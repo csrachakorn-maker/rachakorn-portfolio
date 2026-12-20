@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Rachakorn Kaewkanya | Portfolio{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        // Apply saved theme immediately to prevent flashing
+        const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
 </head>
 <body>
     <navbar>
@@ -12,9 +17,14 @@
         <ul class="nav-links">
             <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
             <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About & Skills</a></li>
-            <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' or request.endpoint == 'admin_dashboard' %}active{% endif %}">Projects & Activities</a></li>
+            <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint == 'projects' %}active{% endif %}">Projects & Activities</a></li>
             <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
         </ul>
+        <div class="theme-switch" style="display: flex; align-items: center; gap: 0.3rem; background: var(--card-bg); border: 1.5px solid var(--border-color); padding: 0.25rem 0.5rem; border-radius: 20px;">
+            <button onclick="setTheme('light')" id="btn-theme-light" title="Light Theme (Pastel Creamy)" style="background: none; border: none; cursor: pointer; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 12px;">☀️</button>
+            <button onclick="setTheme('dark')" id="btn-theme-dark" title="Dark Theme" style="background: none; border: none; cursor: pointer; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 12px;">🌙</button>
+            <button onclick="setTheme('modern')" id="btn-theme-modern" title="Modern Theme (Slate & Cyan)" style="background: none; border: none; cursor: pointer; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 12px;">⚡</button>
+        </div>
     </navbar>
 
     <div class="container">
@@ -24,5 +34,32 @@
     <footer>
         <p>&copy; 2026 Rachakorn Kaewkanya. All rights reserved. Built with Python & Flask. <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-muted); text-decoration: none; margin-left: 0.5rem; font-size: 0.85rem;">⚙️ Admin</a></p>
     </footer>
+
+    <script>
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('portfolio-theme', theme);
+            highlightActiveTheme(theme);
+        }
+
+        function highlightActiveTheme(theme) {
+            ['light', 'dark', 'modern'].forEach(t => {
+                const btn = document.getElementById('btn-theme-' + t);
+                if (btn) {
+                    if (t === theme) {
+                        btn.style.background = 'var(--accent-gradient)';
+                        btn.style.color = '#fff';
+                    } else {
+                        btn.style.background = 'none';
+                        btn.style.color = 'inherit';
+                    }
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const current = localStorage.getItem('portfolio-theme') || 'light';
+            highlightActiveTheme(current);
+        });
+    </script>
 </body>
 </html>

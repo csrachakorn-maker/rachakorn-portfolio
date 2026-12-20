@@ -1,0 +1,25 @@
+{
+    "home": {
+        "greeting": "Hi, I'm",
+        "name": "Rachakorn Kaewkanya",
+        "title": "Electrical Engineering Undergraduate",
+        "bio": "Electrical Engineering Undergraduate at KMITL (Expected Graduation: 2028). Passionate about Control Systems, Power Energy, Industrial Automation, and Python Development.",
+        "gpa": "GPAX: 3.12 | KMITL",
+        "image": "uploads/35a30bb1c99e47f7a1f5437cea0507db_WIN_20260117_15_57_35_Pro.jpg"
+    },
+    "about": {
+        "bio": "Dedicated Electrical Engineering undergraduate at KMITL (Expected Graduation: 2028) with an academic focus on Control Systems and Power Energy. Built a foundational background in Delta PLC, robotics, MATLAB, AutoCAD, and Python through coursework and specialized training. Eager to learn from experienced professionals and contribute to real-world operations—whether in electrical engineering, industrial automation, energy systems, or project coordination. Committed to teamwork, adaptability, and continuous self-improvement.",
+        "education_title": "Bachelor of Engineering in Electrical Engineering",
+        "education_date": "King Mongkut’s Institute of Technology Ladkrabang (KMITL) | Jul 2024 - Apr 2028",
+        "education_desc": "Expected Graduation: 2028\nGPAX: 3.12",
+        "certifications_title": "Training & Certifications",
+        "certifications_date": "Specialized Training",
+        "certifications_desc": "• Advanced and Intelligent Robotics and Automation Systems — STEMPlus (BOI)\n• Delta PLC Programming Training — Delta Electronics"
+    },
+    "skills": {
+        "engineering": "MATLAB, AutoCAD, SolidWorks",
+        "automation": "Delta PLC, Mitsubishi PLC, Python (VS Code), GitHub",
+        "office": "Microsoft Office, Adobe Photoshop, Adobe Illustrator",
+        "languages": "Thai (Native), English (Intermediate)"
+    }
+}

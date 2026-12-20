@@ -1,5 +1,5 @@
-/* Pastel Creamy Cute Portfolio CSS */
-:root {
+/* Multi-Theme Support */
+:root, [data-theme="light"] {
     --bg-color: #fffaf6;
     --card-bg: #ffffff;
     --text-color: #5d534a;
@@ -8,6 +8,33 @@
     --accent-gradient: linear-gradient(135deg, #ff758f 0%, #ffb3c6 100%);
     --border-color: #f2e8dc;
     --shadow-color: rgba(255, 117, 143, 0.12);
+    --navbar-bg: rgba(255, 250, 246, 0.85);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent-color: #ff758f;
+    --accent-gradient: linear-gradient(135deg, #ff758f 0%, #ffb3c6 100%);
+    --border-color: #2c2c2c;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --navbar-bg: rgba(18, 18, 18, 0.85);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="modern"] {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-color: #38bdf8;
+    --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    --border-color: #334155;
+    --shadow-color: rgba(56, 189, 248, 0.15);
+    --navbar-bg: rgba(15, 23, 42, 0.85);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -31,7 +58,7 @@ navbar {
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 6%;
-    background-color: rgba(255, 250, 246, 0.85);
+    background-color: var(--navbar-bg);
     backdrop-filter: blur(12px);
     position: fixed;
     top: 0;

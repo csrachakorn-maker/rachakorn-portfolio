@@ -16,7 +16,15 @@
     {% endif %}
 {% endwith %}
 
-<div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start;">
+<!-- Admin Navigation Tabs -->
+<div style="display: flex; gap: 0.8rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.8rem;">
+    <button onclick="switchTab('tab-activities')" id="btn-tab-activities" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.95rem; border: none; cursor: pointer;">Activities & Projects</button>
+    <button onclick="switchTab('tab-home')" id="btn-tab-home" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.95rem; cursor: pointer;">Home Profile</button>
+    <button onclick="switchTab('tab-about')" id="btn-tab-about" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.95rem; cursor: pointer;">About & Skills</button>
+</div>
+
+<!-- Tab 1: Activities & Projects -->
+<div id="tab-activities" class="tab-content" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start;">
     <!-- Add Activity Form -->
     <div class="card" style="position: sticky; top: 6rem;">
         <h3 style="margin-bottom: 1.2rem; color: #4a3f35;">Add New Activity / Project</h3>
@@ -76,4 +84,132 @@
         </div>
     </div>
 </div>
+
+<!-- Tab 2: Home Profile -->
+<div id="tab-home" class="tab-content" style="display: none; max-width: 650px; margin: 0 auto;">
+    <div class="card">
+        <h3 style="margin-bottom: 1.2rem; color: #4a3f35;">Edit Home Profile</h3>
+        <form method="POST" action="{{ url_for('admin_update_home') }}" enctype="multipart/form-data">
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Greeting</label>
+                    <input type="text" name="greeting" value="{{ pdata.home.greeting }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Full Name</label>
+                    <input type="text" name="name" value="{{ pdata.home.name }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Sub-Title / Major</label>
+                <input type="text" name="title" value="{{ pdata.home.title }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Bio / Intro Statement</label>
+                <textarea name="bio" rows="4" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none; resize: vertical;">{{ pdata.home.bio }}</textarea>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">GPA & Institution</label>
+                <input type="text" name="gpa" value="{{ pdata.home.gpa }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+
+            {% if pdata.home.image %}
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Current Avatar Image</label>
+                <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; margin-bottom: 0.5rem;">
+                    <img src="{{ url_for('static', filename=pdata.home.image) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+            {% endif %}
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Upload Avatar Image (Optional)</label>
+                <input type="file" name="image" accept="image/*" style="width: 100%; padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-muted);">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center; border: none; cursor: pointer;">Save Home Profile</button>
+        </form>
+    </div>
+</div>
+
+<!-- Tab 3: About & Skills -->
+<div id="tab-about" class="tab-content" style="display: none; max-width: 650px; margin: 0 auto;">
+    <div class="card">
+        <h3 style="margin-bottom: 1.2rem; color: #4a3f35;">Edit About & Skills</h3>
+        <form method="POST" action="{{ url_for('admin_update_about') }}">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.8rem;">About Me</h4>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">About Me Description</label>
+                <textarea name="bio" rows="6" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none; resize: vertical;">{{ pdata.about.bio }}</textarea>
+            </div>
+
+            <h4 style="color: var(--accent-color); margin-bottom: 0.8rem;">Education & Certifications</h4>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Education Degree Title</label>
+                <input type="text" name="education_title" value="{{ pdata.about.education_title }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">University & Dates</label>
+                <input type="text" name="education_date" value="{{ pdata.about.education_date }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Education Details (Graduation, GPA)</label>
+                <textarea name="education_desc" rows="3" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none; resize: vertical;">{{ pdata.about.education_desc }}</textarea>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Certifications Title</label>
+                <input type="text" name="certifications_title" value="{{ pdata.about.certifications_title }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Certifications Category</label>
+                <input type="text" name="certifications_date" value="{{ pdata.about.certifications_date }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Certifications Details (Bullet points)</label>
+                <textarea name="certifications_desc" rows="3" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none; resize: vertical;">{{ pdata.about.certifications_desc }}</textarea>
+            </div>
+
+            <h4 style="color: var(--accent-color); margin-bottom: 0.8rem;">Technical Skills (Separate skills with commas)</h4>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Engineering & Design</label>
+                <input type="text" name="skill_engineering" value="{{ pdata.skills.engineering }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Automation & Programming</label>
+                <input type="text" name="skill_automation" value="{{ pdata.skills.automation }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Office & Creative Tools</label>
+                <input type="text" name="skill_office" value="{{ pdata.skills.office }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem;">Languages</label>
+                <input type="text" name="skill_languages" value="{{ pdata.skills.languages }}" required style="width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1.5px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.95rem; outline: none;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center; border: none; cursor: pointer;">Save About & Skills</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function switchTab(tabId) {
+    const tabs = ['tab-activities', 'tab-home', 'tab-about'];
+    tabs.forEach(t => {
+        const el = document.getElementById(t);
+        const btn = document.getElementById('btn-' + t);
+        if (t === tabId) {
+            el.style.display = t === 'tab-activities' ? 'grid' : 'block';
+            btn.className = 'btn btn-primary';
+        } else {
+            el.style.display = 'none';
+            btn.className = 'btn btn-outline';
+        }
+    });
+}
+</script>
 {% endblock %}

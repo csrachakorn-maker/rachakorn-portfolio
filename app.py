@@ -16,6 +16,7 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), 'activities.json')
+PORTFOLIO_DATA_FILE = os.path.join(os.path.dirname(__file__), 'portfolio_data.json')
 
 def load_activities():
     if not os.path.exists(DATA_FILE):
@@ -30,13 +31,52 @@ def save_activities(activities):
     with open(DATA_FILE, 'w', encoding='utf-8') as f:
         json.dump(activities, f, ensure_ascii=False, indent=4)
 
+def load_portfolio_data():
+    if not os.path.exists(PORTFOLIO_DATA_FILE):
+        return {
+            "home": {
+                "greeting": "Hi, I'm",
+                "name": "Rachakorn Kaewkanya",
+                "title": "Electrical Engineering Undergraduate",
+                "bio": "Electrical Engineering Undergraduate at KMITL (Expected Graduation: 2028). Passionate about Control Systems, Power Energy, Industrial Automation, and Python Development.",
+                "gpa": "GPAX: 3.12 | KMITL",
+                "image": ""
+            },
+            "about": {
+                "bio": "Dedicated Electrical Engineering undergraduate at KMITL (Expected Graduation: 2028) with an academic focus on Control Systems and Power Energy...",
+                "education_title": "Bachelor of Engineering in Electrical Engineering",
+                "education_date": "King Mongkut’s Institute of Technology Ladkrabang (KMITL) | Jul 2024 - Apr 2028",
+                "education_desc": "Expected Graduation: 2028\nGPAX: 3.12",
+                "certifications_title": "Training & Certifications",
+                "certifications_date": "Specialized Training",
+                "certifications_desc": "• Advanced and Intelligent Robotics and Automation Systems — STEMPlus (BOI)\n• Delta PLC Programming Training — Delta Electronics"
+            },
+            "skills": {
+                "engineering": "MATLAB, AutoCAD, SolidWorks",
+                "automation": "Delta PLC, Mitsubishi PLC, Python (VS Code), GitHub",
+                "office": "Microsoft Office, Adobe Photoshop, Adobe Illustrator",
+                "languages": "Thai (Native), English (Intermediate)"
+            }
+        }
+    with open(PORTFOLIO_DATA_FILE, 'r', encoding='utf-8') as f:
+        try:
+            return json.load(f)
+        except json.JSONDecodeError:
+            return {}
+
+def save_portfolio_data(data):
+    with open(PORTFOLIO_DATA_FILE, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=4)
+
 @app.route('/')
 def index():
-    return render_template('index.html')
+    pdata = load_portfolio_data()
+    return render_template('index.html', home=pdata.get('home', {}))
 
 @app.route('/about')
 def about():
-    return render_template('about.html')
+    pdata = load_portfolio_data()
+    return render_template('about.html', about=pdata.get('about', {}), skills=pdata.get('skills', {}))
 
 @app.route('/projects')
 def projects():
@@ -71,7 +111,62 @@ def admin_dashboard():
     if not session.get('is_admin'):
         return redirect(url_for('admin_login'))
     activities = load_activities()
-    return render_template('admin.html', activities=activities)
+    pdata = load_portfolio_data()
+    return render_template('admin.html', activities=activities, pdata=pdata)
+
+@app.route('/admin/update_home', methods=['POST'])
+def admin_update_home():
+    if not session.get('is_admin'):
+        return redirect(url_for('admin_login'))
+    
+    pdata = load_portfolio_data()
+    home = pdata.get('home', {})
+    
+    home['greeting'] = request.form.get('greeting')
+    home['name'] = request.form.get('name')
+    home['title'] = request.form.get('title')
+    home['bio'] = request.form.get('bio')
+    home['gpa'] = request.form.get('gpa')
+    
+    file = request.files.get('image')
+    if file and file.filename != '' and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{filename}"
+        file.save(os.path.join(app.config['UPLOAD_FOLDER'], unique_filename))
+        home['image'] = f"uploads/{unique_filename}"
+        
+    pdata['home'] = home
+    save_portfolio_data(pdata)
+    flash('Home profile updated successfully!', 'success')
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/update_about', methods=['POST'])
+def admin_update_about():
+    if not session.get('is_admin'):
+        return redirect(url_for('admin_login'))
+    
+    pdata = load_portfolio_data()
+    about = pdata.get('about', {})
+    skills = pdata.get('skills', {})
+    
+    about['bio'] = request.form.get('bio')
+    about['education_title'] = request.form.get('education_title')
+    about['education_date'] = request.form.get('education_date')
+    about['education_desc'] = request.form.get('education_desc')
+    about['certifications_title'] = request.form.get('certifications_title')
+    about['certifications_date'] = request.form.get('certifications_date')
+    about['certifications_desc'] = request.form.get('certifications_desc')
+    
+    skills['engineering'] = request.form.get('skill_engineering')
+    skills['automation'] = request.form.get('skill_automation')
+    skills['office'] = request.form.get('skill_office')
+    skills['languages'] = request.form.get('skill_languages')
+    
+    pdata['about'] = about
+    pdata['skills'] = skills
+    save_portfolio_data(pdata)
+    flash('About & Skills updated successfully!', 'success')
+    return redirect(url_for('admin_dashboard'))
 
 @app.route('/admin/add', methods=['POST'])
 def admin_add_activity():

@@ -2,54 +2,68 @@
 {% block title %}About & Skills | Rachakorn Kaewkanya{% endblock %}
 {% block content %}
 <h2 class="section-title">About Me</h2>
-<p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">
-    Dedicated Electrical Engineering undergraduate at KMITL (Expected Graduation: 2028) with an academic focus on Control Systems and Power Energy. Built a foundational background in Delta PLC, robotics, MATLAB, AutoCAD, and Python through coursework and specialized training. Eager to learn from experienced professionals and contribute to real-world operations—whether in electrical engineering, industrial automation, energy systems, or project coordination. Committed to teamwork, adaptability, and continuous self-improvement.
+<p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; white-space: pre-line;">
+    {{ about.bio or "Dedicated Electrical Engineering undergraduate at KMITL..." }}
 </p>
 
 <h2 class="section-title" style="margin-top: 2rem;">Education & Certifications</h2>
 <div class="grid-2">
     <div class="card">
-        <h3>Bachelor of Engineering in Electrical Engineering</h3>
-        <span class="date">King Mongkut’s Institute of Technology Ladkrabang (KMITL) | Jul 2024 - Apr 2028</span>
-        <p>Expected Graduation: 2028</p>
-        <p style="color: var(--accent-color); font-weight: 600; margin-top: 0.5rem;">GPAX: 3.12</p>
+        <h3>{{ about.education_title or "Bachelor of Engineering in Electrical Engineering" }}</h3>
+        <span class="date">{{ about.education_date or "King Mongkut’s Institute of Technology Ladkrabang (KMITL) | Jul 2024 - Apr 2028" }}</span>
+        {% for line in (about.education_desc or "").split('\n') %}
+            {% if line.strip() %}
+            <p {% if "GPAX" in line %}style="color: var(--accent-color); font-weight: 600; margin-top: 0.5rem;"{% else %}style="margin-top: 0.2rem;"{% endif %}>{{ line }}</p>
+            {% endif %}
+        {% endfor %}
     </div>
     <div class="card">
-        <h3>Training & Certifications</h3>
-        <span class="date">Specialized Training</span>
-        <p>• Advanced and Intelligent Robotics and Automation Systems — STEMPlus (BOI)</p>
-        <p style="margin-top: 0.5rem;">• Delta PLC Programming Training — Delta Electronics</p>
+        <h3>{{ about.certifications_title or "Training & Certifications" }}</h3>
+        <span class="date">{{ about.certifications_date or "Specialized Training" }}</span>
+        {% for line in (about.certifications_desc or "").split('\n') %}
+            {% if line.strip() %}
+            <p style="margin-top: 0.5rem;">{{ line }}</p>
+            {% endif %}
+        {% endfor %}
     </div>
 </div>
 
 <h2 class="section-title" style="margin-top: 3rem;">Technical Skills</h2>
 <div class="card">
+    {% if skills.engineering %}
     <h3 style="margin-bottom: 1rem;">Engineering & Design</h3>
     <div class="skills-container">
-        <span class="skill-badge">MATLAB</span>
-        <span class="skill-badge">AutoCAD</span>
-        <span class="skill-badge">SolidWorks</span>
+        {% for s in skills.engineering.split(',') %}
+            {% if s.strip() %}<span class="skill-badge">{{ s.strip() }}</span>{% endif %}
+        {% endfor %}
     </div>
+    {% endif %}
 
+    {% if skills.automation %}
     <h3 style="margin: 1.5rem 0 1rem 0;">Automation & Programming</h3>
     <div class="skills-container">
-        <span class="skill-badge">Delta PLC</span>
-        <span class="skill-badge">Mitsubishi PLC</span>
-        <span class="skill-badge">Python (VS Code)</span>
-        <span class="skill-badge">GitHub</span>
+        {% for s in skills.automation.split(',') %}
+            {% if s.strip() %}<span class="skill-badge">{{ s.strip() }}</span>{% endif %}
+        {% endfor %}
     </div>
+    {% endif %}
 
+    {% if skills.office %}
     <h3 style="margin: 1.5rem 0 1rem 0;">Office & Creative Tools</h3>
     <div class="skills-container">
-        <span class="skill-badge">Microsoft Office</span>
-        <span class="skill-badge">Adobe Photoshop</span>
-        <span class="skill-badge">Adobe Illustrator</span>
+        {% for s in skills.office.split(',') %}
+            {% if s.strip() %}<span class="skill-badge">{{ s.strip() }}</span>{% endif %}
+        {% endfor %}
     </div>
+    {% endif %}
 
+    {% if skills.languages %}
     <h3 style="margin: 1.5rem 0 1rem 0;">Languages</h3>
     <div class="skills-container">
-        <span class="skill-badge">Thai (Native)</span>
-        <span class="skill-badge">English (Intermediate)</span>
+        {% for s in skills.languages.split(',') %}
+            {% if s.strip() %}<span class="skill-badge">{{ s.strip() }}</span>{% endif %}
+        {% endfor %}
     </div>
+    {% endif %}
 </div>
 {% endblock %}
