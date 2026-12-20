@@ -1,13 +1,14 @@
-/* Modern Dark Theme Portfolio CSS */
+/* Pastel Creamy Cute Portfolio CSS */
 :root {
-    --bg-color: #0f172a;
-    --card-bg: #1e293b;
-    --text-color: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent-color: #38bdf8;
-    --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-    --border-color: #334155;
-    --transition: all 0.3s ease;
+    --bg-color: #fffaf6;
+    --card-bg: #ffffff;
+    --text-color: #5d534a;
+    --text-muted: #9e9185;
+    --accent-color: #ff758f;
+    --accent-gradient: linear-gradient(135deg, #ff758f 0%, #ffb3c6 100%);
+    --border-color: #f2e8dc;
+    --shadow-color: rgba(255, 117, 143, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -17,10 +18,10 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: 'Quicksand', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.6;
+    line-height: 1.7;
     overflow-x: hidden;
 }
 
@@ -29,35 +30,38 @@ navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 5%;
-    background-color: rgba(15, 23, 42, 0.9);
-    backdrop-filter: blur(10px);
+    padding: 1.2rem 6%;
+    background-color: rgba(255, 250, 246, 0.85);
+    backdrop-filter: blur(12px);
     position: fixed;
     top: 0;
     width: 100%;
     z-index: 1000;
     border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(210, 190, 175, 0.08);
 }
 
 .logo {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     font-weight: 700;
     background: var(--accent-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-decoration: none;
+    letter-spacing: 0.5px;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
-    gap: 2rem;
+    gap: 2.2rem;
 }
 
 .nav-links a {
     text-decoration: none;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 0.95rem;
     transition: var(--transition);
 }
 
@@ -89,7 +93,8 @@ navbar {
     font-size: 3rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    line-height: 1.2;
+    line-height: 1.25;
+    color: #4a3f35;
 }
 
 .hero-content h1 span {
@@ -111,32 +116,37 @@ navbar {
 
 .btn {
     display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
     transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
 .btn-primary {
-    background: var(--accent-color);
-    color: var(--bg-color);
+    background: var(--accent-gradient);
+    color: #ffffff;
+    border: none;
 }
 
 .btn-primary:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+    opacity: 0.92;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow-color);
 }
 
 .btn-outline {
-    border: 1px solid var(--border-color);
+    background: #ffffff;
+    border: 2px solid var(--border-color);
     color: var(--text-color);
 }
 
 .btn-outline:hover {
     border-color: var(--accent-color);
     color: var(--accent-color);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    background: #fff5f7;
 }
 
 .hero-image {
@@ -147,12 +157,12 @@ navbar {
 
 .profile-card {
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 2rem;
+    border: 2px solid var(--border-color);
+    border-radius: 30px;
+    padding: 2.5rem 2rem;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    max-width: 350px;
+    box-shadow: 0 15px 35px rgba(220, 200, 185, 0.15);
+    max-width: 360px;
     width: 100%;
 }
 
@@ -165,19 +175,31 @@ navbar {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
-    color: var(--bg-color);
+    font-size: 3.5rem;
+    color: #ffffff;
     font-weight: bold;
+    box-shadow: 0 8px 25px var(--shadow-color);
 }
 
 /* Section Styling */
 .section-title {
-    font-size: 2rem;
+    font-size: 2.2rem;
     margin-bottom: 2rem;
     font-weight: 700;
-    border-bottom: 2px solid var(--border-color);
-    padding-bottom: 0.5rem;
+    color: #4a3f35;
+    position: relative;
     display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 50%;
+    height: 4px;
+    background: var(--accent-gradient);
+    border-radius: 2px;
 }
 
 /* Grid & Cards */
@@ -190,20 +212,23 @@ navbar {
 
 .card {
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
     transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(220, 200, 185, 0.08);
 }
 
 .card:hover {
     border-color: var(--accent-color);
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px var(--shadow-color);
 }
 
 .card h3 {
     margin-bottom: 0.5rem;
-    color: var(--accent-color);
+    color: #4a3f35;
+    font-size: 1.3rem;
 }
 
 .card span.date {
@@ -211,24 +236,32 @@ navbar {
     color: var(--text-muted);
     display: block;
     margin-bottom: 1rem;
+    font-weight: 500;
 }
 
 /* Skills Badges */
 .skills-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
 }
 
 .skill-badge {
-    background: rgba(56, 189, 248, 0.1);
+    background: #ffeef2;
     color: var(--accent-color);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
+    border: 1.5px solid #ffccd5;
+    padding: 0.5rem 1.1rem;
+    border-radius: 30px;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 650;
+    transition: var(--transition);
+}
+
+.skill-badge:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
 /* Contact Info */
@@ -244,6 +277,7 @@ navbar {
 .contact-info a {
     color: var(--accent-color);
     text-decoration: none;
+    font-weight: 600;
 }
 
 .contact-info a:hover {
@@ -253,11 +287,12 @@ navbar {
 /* Footer */
 footer {
     text-align: center;
-    padding: 2rem;
+    padding: 2.5rem;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
     font-size: 0.9rem;
-    margin-top: 4rem;
+    margin-top: 5rem;
+    background: rgba(255, 250, 246, 0.5);
 }
 
 /* Responsive */

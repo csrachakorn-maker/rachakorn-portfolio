@@ -19,18 +19,21 @@
 
     <div class="card">
         <h3>Send a Message</h3>
-        <form onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.');" style="margin-top: 1rem;">
+        <form action="https://api.web3forms.com/submit" method="POST" style="margin-top: 1rem;">
+            <!-- แทนที่ YOUR_ACCESS_KEY_HERE ด้วย Access Key ที่ได้จาก https://web3forms.com -->
+            <input type="hidden" name="access_key" value="923138a5-35e5-4bb1-a590-754fbfe36d99">
+            
             <div style="margin-bottom: 1rem;">
                 <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Your Name</label>
-                <input type="text" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <input type="text" name="name" required style="width: 100%; padding: 0.75rem; border-radius: 12px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
             </div>
             <div style="margin-bottom: 1rem;">
                 <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Your Email</label>
-                <input type="email" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
+                <input type="email" name="email" required style="width: 100%; padding: 0.75rem; border-radius: 12px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);">
             </div>
             <div style="margin-bottom: 1rem;">
                 <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Message</label>
-                <textarea rows="4" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color);"></textarea>
+                <textarea name="message" rows="4" required style="width: 100%; padding: 0.75rem; border-radius: 12px; border: 2px solid var(--border-color); background: var(--bg-color); color: var(--text-color);"></textarea>
             </div>
             <button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer; border: none;">Send Message</button>
         </form>
